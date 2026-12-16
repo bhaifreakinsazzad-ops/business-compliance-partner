@@ -238,8 +238,7 @@ export const bookCoverPaletteSchema = z.object({
   textHex: hexColorSchema.default("#f8f8f8"),
 });
 
-export const bookUpsertSchema = z
-  .object({
+export const bookUpsertBaseSchema = z.object({
     slug: slugSchema,
     sku: z.string().trim().max(80).optional().nullable(),
     isbn: z.string().trim().max(40).optional().nullable(),
@@ -269,8 +268,9 @@ export const bookUpsertSchema = z
     seoDescription: z.string().trim().max(320).optional().nullable(),
     verifiedBy: z.string().trim().max(140).optional().nullable(),
     lastVerifiedAt: z.string().datetime().optional().nullable(),
-  })
-  .superRefine((val, ctx) => {
+});
+
+export const bookUpsertSchema = bookUpsertBaseSchema.superRefine((val, ctx) => {
     if (
       val.contentStatus === "PUBLISHED" &&
       val.availabilityStatus === "ACTIVE" &&

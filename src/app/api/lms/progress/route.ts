@@ -36,7 +36,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           error:
-            parsed.error.errors[0]?.message ||
+            parsed.error.issues[0]?.message ||
             "এনরোলমেন্ট ও লেসন আইডি প্রয়োজন।",
         },
         { status: 400 },

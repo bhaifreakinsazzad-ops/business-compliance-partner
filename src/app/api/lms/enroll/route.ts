@@ -31,7 +31,7 @@ export async function POST(req: NextRequest) {
     const parsed = enrollSchema.safeParse(raw);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0]?.message || "কোর্স আইডি প্রয়োজন।" },
+        { error: parsed.error.issues[0]?.message || "কোর্স আইডি প্রয়োজন।" },
         { status: 400 },
       );
     }
