@@ -50,7 +50,7 @@ export async function POST(req: NextRequest) {
     const parsed = sandboxPaymentSchema.safeParse(raw);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0]?.message || "সঠিক পেমেন্ট তথ্য দিন।" },
+        { error: parsed.error.issues[0]?.message || "সঠিক পেমেন্ট তথ্য দিন।" },
         { status: 400 },
       );
     }

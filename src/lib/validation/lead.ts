@@ -98,9 +98,7 @@ export const leadSubmissionSchema = z
       .max(2500, "বিবরণ ২৫০০ অক্ষরের মধ্যে রাখুন।"),
     preferredContact: PREFERRED_CONTACT_ENUM.optional().nullable().default(null),
     consentAccepted: z.literal(true, {
-      errorMap: () => ({
-        message: "অনুরোধ পাঠানোর আগে তথ্য ব্যবহার ও গোপনীয়তা নীতিতে সম্মতি দিন।",
-      }),
+      error: "অনুরোধ পাঠানোর আগে তথ্য ব্যবহার ও গোপনীয়তা নীতিতে সম্মতি দিন।",
     }),
     idempotencyKey: z
       .string()

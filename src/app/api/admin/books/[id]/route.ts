@@ -18,11 +18,11 @@ import {
   UnprocessableEntityError,
   validatePatchSchema,
 } from "@/lib/services/admin-content";
-import { bookUpsertSchema } from "@/lib/validation/content";
+import { bookUpsertBaseSchema } from "@/lib/validation/content";
 
 export const dynamic = "force-dynamic";
 
-const bookPatchSchema = bookUpsertSchema.innerType().partial();
+const bookPatchSchema = bookUpsertBaseSchema.partial();
 
 export async function GET(
   _request: NextRequest,

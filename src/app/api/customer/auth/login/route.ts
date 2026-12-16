@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
     const parsed = loginSchema.safeParse(body);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0]?.message || "ভুল তথ্য প্রদান করা হয়েছে।" },
+        { error: parsed.error.issues[0]?.message || "ভুল তথ্য প্রদান করা হয়েছে।" },
         { status: 400 }
       );
     }

@@ -40,7 +40,7 @@ export async function POST(req: NextRequest) {
     const parsed = createOrderSchema.safeParse(raw);
     if (!parsed.success) {
       return NextResponse.json(
-        { error: parsed.error.errors[0]?.message || "সঠিক অর্ডার তথ্য দিন।" },
+        { error: parsed.error.issues[0]?.message || "সঠিক অর্ডার তথ্য দিন।" },
         { status: 400 },
       );
     }
